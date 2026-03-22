@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ملاحظات الفريق – كوزمتيك</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rose:    #e8365d;
+    --rose-lt: #f96d8a;
+    --cream:   #fdf6f0;
+    --sand:    #f2e8df;
+    --ink:     #2a1a1f;
+    --muted:   #9c7e87;
+    --card:    #ffffff;
+    --radius:  18px;
+    --shadow:  0 8px 40px rgba(232,54,93,.12);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Cairo', sans-serif;
+    background: var(--cream);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* decorative blobs */
+  body::before, body::after {
+    content: '';
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: .35;
+    pointer-events: none;
+    z-index: 0;
+  }
+  body::before {
+    width: 420px; height: 420px;
+    background: radial-gradient(circle, #f96d8a, transparent);
+    top: -120px; left: -120px;
+  }
+  body::after {
+    width: 340px; height: 340px;
+    background: radial-gradient(circle, #ffd6e0, transparent);
+    bottom: -80px; right: -80px;
+  }
+
+  .wrapper {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 560px;
+  }
+
+  /* ── Header ── */
+  .header {
+    text-align: center;
+    margin-bottom: 2.2rem;
+    animation: fadeDown .6s ease both;
+  }
+  .header .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    background: var(--rose);
+    color: #fff;
+    font-size: .8rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    padding: .35rem .9rem;
+    border-radius: 100px;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+  }
+  .header h1 {
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+  .header h1 span { color: var(--rose); }
+  .header p {
+    margin-top: .5rem;
+    font-size: .92rem;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  /* ── Card ── */
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 2.4rem 2rem;
+    animation: fadeUp .65s .1s ease both;
+    border: 1.5px solid rgba(232,54,93,.08);
+    position: relative;
+    overflow: hidden;
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0; left: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--rose-lt), var(--rose));
+    border-radius: var(--radius) var(--radius) 0 0;
+  }
+
+  /* ── Fields ── */
+  .row { display: flex; gap: 1rem; }
+  .field { display: flex; flex-direction: column; gap: .45rem; flex: 1; }
+  .field + .field-full { margin-top: 1.3rem; }
+
+  .field label, .field-full label {
+    font-size: .82rem;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: .03em;
+  }
+
+  .field input, .field-full textarea {
+    font-family: 'Cairo', sans-serif;
+    font-size: .95rem;
+    color: var(--ink);
+    background: var(--cream);
+    border: 1.8px solid var(--sand);
+    border-radius: 12px;
+    padding: .75rem 1rem;
+    outline: none;
+    transition: border-color .2s, box-shadow .2s;
+    width: 100%;
+    resize: none;
+  }
+  .field input::placeholder, .field-full textarea::placeholder {
+    color: #c4adb5;
+    font-weight: 600;
+  }
+  .field input:focus, .field-full textarea:focus {
+    border-color: var(--rose);
+    box-shadow: 0 0 0 3px rgba(232,54,93,.12);
+    background: #fff;
+  }
+
+  .field-full { margin-top: 1.3rem; }
+  .field-full textarea { height: 130px; }
+
+  /* char counter */
+  .char-count {
+    font-size: .75rem;
+    color: var(--muted);
+    text-align: left;
+    font-weight: 600;
+    transition: color .2s;
+  }
+  .char-count.warn { color: var(--rose); }
+
+  /* ── Submit ── */
+  .submit-wrap { margin-top: 1.8rem; }
+
+  .btn-submit {
+    width: 100%;
+    padding: .9rem 1.5rem;
+    font-family: 'Cairo', sans-serif;
+    font-size: 1rem;
+    font-weight: 800;
+    color: #fff;
+    background: linear-gradient(135deg, var(--rose-lt), var(--rose));
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    letter-spacing: .04em;
+    transition: transform .18s, box-shadow .18s, opacity .18s;
+    box-shadow: 0 6px 22px rgba(232,54,93,.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+  }
+  .btn-submit:hover  { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(232,54,93,.45); }
+  .btn-submit:active { transform: translateY(0); }
+  .btn-submit:disabled { opacity: .6; cursor: not-allowed; transform: none; }
+
+  /* ── Success toast ── */
+  .toast {
+    display: none;
+    align-items: center;
+    gap: .7rem;
+    background: #fff;
+    border: 1.5px solid #c6f0d4;
+    border-radius: 14px;
+    padding: 1rem 1.3rem;
+    margin-top: 1.2rem;
+    box-shadow: 0 4px 20px rgba(0,180,80,.12);
+    animation: popIn .4s ease both;
+  }
+  .toast.show { display: flex; }
+  .toast-icon { font-size: 1.6rem; }
+  .toast-text { font-size: .9rem; font-weight: 700; color: #1a6a35; line-height: 1.4; }
+
+  /* ── Error msg ── */
+  .error-msg {
+    display: none;
+    font-size: .8rem;
+    color: var(--rose);
+    font-weight: 700;
+    margin-top: .3rem;
+  }
+  .field.invalid input, .field-full.invalid textarea {
+    border-color: var(--rose);
+    background: #fff5f7;
+  }
+  .field.invalid .error-msg, .field-full.invalid .error-msg { display: block; }
+
+  /* ── Footer ── */
+  .footer {
+    text-align: center;
+    margin-top: 1.6rem;
+    font-size: .78rem;
+    color: var(--muted);
+    font-weight: 600;
+    animation: fadeUp .7s .25s ease both;
+  }
+  .footer span { color: var(--rose); }
+
+  /* ── Animations ── */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes popIn {
+    from { opacity: 0; transform: scale(.92); }
+    to   { opacity: 1; transform: scale(1); }
+  }
+
+  @media (max-width: 480px) {
+    .row { flex-direction: column; gap: .8rem; }
+    .card { padding: 1.8rem 1.3rem; }
+    .header h1 { font-size: 1.6rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrapper">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="logo">💄 Cosmetic Team</div>
+    <h1>ملاحظات <span>الفريق</span></h1>
+    <p>شارك ملاحظتك أو المشكلة اللي واجهتك مع العملاء</p>
+  </div>
+
+  <!-- Card -->
+  <div class="card">
+
+    <div class="row">
+      <div class="field" id="field-name">
+        <label for="inp-name">الاسم</label>
+        <input id="inp-name" type="text" placeholder="اسمك هنا" maxlength="60">
+        <span class="error-msg">من فضلك ادخل اسمك</span>
+      </div>
+
+      <div class="field" id="field-branch">
+        <label for="inp-branch">مكان العمل</label>
+        <input id="inp-branch" type="text" placeholder="الفرع / القسم" maxlength="60">
+        <span class="error-msg">من فضلك ادخل مكان العمل</span>
+      </div>
+    </div>
+
+    <div class="field-full" id="field-note">
+      <label for="inp-note">الملاحظة أو المشكلة</label>
+      <textarea id="inp-note" placeholder="اكتب ملاحظتك هنا بالتفصيل..." maxlength="1000"></textarea>
+      <div class="char-count" id="char-count">0 / 1000</div>
+      <span class="error-msg">من فضلك اكتب ملاحظتك</span>
+    </div>
+
+    <div class="submit-wrap">
+      <button class="btn-submit" id="btn-send" onclick="submitForm()">
+        <span>📩</span> إرسال الملاحظة
+      </button>
+    </div>
+
+    <!-- Success Toast -->
+    <div class="toast" id="toast">
+      <span class="toast-icon">✅</span>
+      <div class="toast-text">
+        تم إرسال ملاحظتك بنجاح!<br>
+        <span style="font-weight:400;font-size:.82rem;color:#2e7d52">شكراً على مشاركتك 🙏</span>
+      </div>
+    </div>
+
+  </div><!-- /card -->
+
+  <div class="footer">
+    جميع الملاحظات محفوظة بشكل <span>آمن وسري</span> ✦ فريق التطوير
+  </div>
+
+</div><!-- /wrapper -->
+
+<script>
+  // ── Replace this URL with your Apps Script Web App URL ──
+  const SHEET_URL = "https://script.google.com/macros/s/AKfycbyXNpiKr6WLHT4fB-ZhkUztRDj5-q0tH4Z-NoUbJfj0rTg0y9-_ry2AGz5bYdDIF0COmA/exec";
+
+  // Char counter
+  const noteEl  = document.getElementById('inp-note');
+  const countEl = document.getElementById('char-count');
+  noteEl.addEventListener('input', () => {
+    const len = noteEl.value.length;
+    countEl.textContent = len + ' / 1000';
+    countEl.classList.toggle('warn', len > 850);
+  });
+
+  function validate() {
+    let ok = true;
+    const fields = [
+      { id: 'field-name',   input: 'inp-name',   msg: 'من فضلك ادخل اسمك' },
+      { id: 'field-branch', input: 'inp-branch',  msg: 'من فضلك ادخل مكان العمل' },
+      { id: 'field-note',   input: 'inp-note',    msg: 'من فضلك اكتب ملاحظتك' },
+    ];
+    fields.forEach(f => {
+      const wrap = document.getElementById(f.id);
+      const val  = document.getElementById(f.input).value.trim();
+      wrap.classList.toggle('invalid', !val);
+      if (!val) ok = false;
+    });
+    return ok;
+  }
+
+  async function submitForm() {
+    if (!validate()) return;
+
+    const btn = document.getElementById('btn-send');
+    btn.disabled = true;
+    btn.innerHTML = '<span>⏳</span> جاري الإرسال...';
+
+    const data = {
+      name:   document.getElementById('inp-name').value.trim(),
+      branch: document.getElementById('inp-branch').value.trim(),
+      note:   document.getElementById('inp-note').value.trim(),
+      date:   new Date().toLocaleString('ar-EG'),
+    };
+
+    try {
+      await fetch(SHEET_URL, {
+        method: 'POST',
+        mode:   'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body:    JSON.stringify(data),
+      });
+      // success
+      document.getElementById('toast').classList.add('show');
+      document.getElementById('inp-name').value   = '';
+      document.getElementById('inp-branch').value = '';
+      noteEl.value = '';
+      countEl.textContent = '0 / 1000';
+      btn.innerHTML = '<span>✅</span> تم الإرسال';
+      setTimeout(() => {
+        btn.disabled = false;
+        btn.innerHTML = '<span>📩</span> إرسال ملاحظة جديدة';
+        document.getElementById('toast').classList.remove('show');
+      }, 4000);
+    } catch (err) {
+      btn.disabled = false;
+      btn.innerHTML = '<span>📩</span> إرسال الملاحظة';
+      alert('حصل خطأ في الإرسال، حاول تاني من فضلك.');
+    }
+  }
+
+  // Remove invalid class on typing
+  ['inp-name','inp-branch','inp-note'].forEach(id => {
+    document.getElementById(id).addEventListener('input', () => {
+      const wrap = document.getElementById(id).closest('.field, .field-full');
+      if (wrap) wrap.classList.remove('invalid');
+    });
+  });
+</script>
+
+</body>
+</html>
